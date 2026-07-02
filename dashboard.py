@@ -4,11 +4,14 @@
 data/channel, data/appsflyer 폴더에 새 날짜의 CSV를 추가하고 새로고침하면
 자동으로 반영된다. (data/*/demo 하위 폴더는 기본적으로 제외되는 합성 미리보기 데이터)
 """
+import glob
+import os
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from etl import load_merged
+from etl import CHANNEL_DIR, load_merged
 
 st.set_page_config(page_title="마케팅 성과 대시보드", layout="wide")
 
@@ -16,7 +19,11 @@ st.title("📊 채널 × 앱스플라이어 성과 대시보드")
 
 # ---------------- 사이드바 필터 ----------------
 st.sidebar.header("필터")
-include_demo = st.sidebar.toggle("데모(합성) 데이터 포함", value=False, help="data/channel/demo, data/appsflyer/demo 폴더의 미리보기용 합성 데이터를 함께 표시합니다.")
+_has_real_channel = bool(glob.glob(os.path.join(CHANNEL_DIR, "*.csv")))
+include_demo = st.sidebar.toggle(
+    "데모(합성) 데이터 포함", value=not _has_real_channel,
+    help="data/channel/demo, data/appsflyer/demo 폴더의 미리보기용 합성 데이터를 함께 표시합니다.",
+)
 
 df = load_merged(include_demo=include_demo)
 
