@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+
+# 실데이터 제외 (매출/비용 등 민감 정보) - 데모 데이터만 공개
+data/channel/*.csv
+data/appsflyer/*.csv
+!data/channel/demo/
+!data/appsflyer/demo/
+data/merged.csv
+
+claude-config-pack-marketer-windows.zip
+_extracted_pack/
